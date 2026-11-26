@@ -19,7 +19,7 @@ assets/fonts/     ← Barlow Condensed 800 e Montserrat (auto-hospedadas)
 | `EVENT_START` | Início do evento (`2026-12-02T19:00:00-03:00`). O contador usa horário absoluto: funciona igual em qualquer fuso e não reinicia ao recarregar. |
 | `ENDPOINT_URL` | URL que recebe a inscrição (webhook do CRM, Make, n8n, Zapier, endpoint próprio). **Enquanto estiver vazio, o formulário não envia nada e mostra o aviso "integração não configurada"** — nenhuma inscrição é simulada e nenhuma conversão é disparada. |
 | `ENDPOINT_FORMAT` | `"json"` (padrão) ou `"form"` (x-www-form-urlencoded). |
-| `THANK_YOU_URL` | Página de obrigado. Após a confirmação real, o usuário é redirecionado com as UTMs e o primeiro nome (`?nome=`) na URL. |
+| `THANK_YOU_URL` | Hoje aponta para o grupo do WhatsApp (`https://chat.whatsapp.com/CdELEHjKSsEHh3VXpVYg9b`), aberto sem parâmetros e com um link reserva caso o navegador não abra sozinho. Se trocar por uma página de obrigado: Após a confirmação real, o usuário é redirecionado com as UTMs e o primeiro nome (`?nome=`) na URL. |
 | `CTA_MODE` | `"modal"` (botões das dobras 2 e 3 e o CTA fixo do mobile abrem o pop-up) ou `"scroll"` (rolam até o formulário do hero). |
 | `META_PIXEL_ID`, `GTM_ID`, `GA4_ID` | IDs reais. O Pixel da Meta (974617600838066) já está com o código base no `<head>`; o ID em `config.js` serve para o evento Lead. Vazio = ferramenta não carrega. Se o GA4 já estiver dentro do GTM, deixe `GA4_ID` vazio. |
 | `PRIVACY_URL`, `TERMS_URL` | Endereços oficiais da Política de Privacidade e dos Termos de Uso. |

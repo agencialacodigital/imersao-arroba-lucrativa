@@ -165,6 +165,15 @@
     s.textContent = msg || "";
   }
 
+  function showRedirect(form, url) {
+    var isWa = /whatsapp\.com|wa\.me/.test(url);
+    setStatus(form, "success", isWa ? "Inscrição confirmada! Abrindo o grupo do WhatsApp da imersão... " : "Inscrição confirmada! Redirecionando... ");
+    var a = doc.createElement("a");
+    a.href = url; a.rel = "noopener"; a.className = "form-status__link";
+    a.textContent = isWa ? "Se não abrir, toque aqui para entrar no grupo." : "Se não abrir, clique aqui.";
+    form.querySelector(".form-status").appendChild(a);
+  }
+
   function uuid() {
     if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
     return "ev-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
@@ -172,6 +181,8 @@
 
   function buildThankYouUrl(lead) {
     var url = new URL(C.THANK_YOU_URL, location.href);
+    // Convite de grupo do WhatsApp: abre o link limpo, sem UTMs
+    if (/(^|\.)whatsapp\.com$/.test(url.hostname) || url.hostname === "wa.me") return url.toString();
     var q = new URLSearchParams(attrQuery());
     q.forEach(function (v, k) { url.searchParams.set(k, v); });
     // Primeiro nome pode ser usado para personalizar a página de obrigado
@@ -223,10 +234,12 @@
         btn.classList.add("is-loading"); btn.setAttribute("aria-busy", "true"); btn.disabled = true;
         setTimeout(function () {
           trackLead(extId, form.getAttribute("data-form"));
-          setStatus(form, "success", "Inscrição confirmada! Em instantes você receberá as informações de acesso pelo WhatsApp e e-mail.");
           if (C.THANK_YOU_URL) {
-            setTimeout(function () { location.href = buildThankYouUrl(extLead); }, 300);
+            var dest = buildThankYouUrl(extLead);
+            showRedirect(form, dest);
+            setTimeout(function () { location.href = dest; }, 500);
           } else {
+            setStatus(form, "success", "Inscrição confirmada! Em instantes você receberá as informações de acesso pelo WhatsApp e e-mail.");
             form.reset();
             busy = false; btn.disabled = false; btn.classList.remove("is-loading"); btn.removeAttribute("aria-busy");
           }
@@ -286,11 +299,13 @@
         })
         .then(function () {
           trackLead(eventId, lead.form_location);
-          setStatus(form, "success", "Inscrição confirmada! Em instantes você receberá as informações de acesso pelo WhatsApp e e-mail.");
           form.reset();
           if (C.THANK_YOU_URL) {
-            setTimeout(function () { location.href = buildThankYouUrl(lead); }, 450);
+            var dest2 = buildThankYouUrl(lead);
+            showRedirect(form, dest2);
+            setTimeout(function () { location.href = dest2; }, 500);
           } else {
+            setStatus(form, "success", "Inscrição confirmada! Em instantes você receberá as informações de acesso pelo WhatsApp e e-mail.");
             busy = false; btn.disabled = false; btn.classList.remove("is-loading"); btn.removeAttribute("aria-busy");
           }
         })

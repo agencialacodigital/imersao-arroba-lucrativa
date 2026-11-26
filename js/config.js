@@ -25,7 +25,8 @@ window.LP_CONFIG = {
 
   // Página de obrigado (redireciona após confirmação real da inscrição).
   // Os parâmetros UTM/fbclid/gclid são repassados na URL.
-  THANK_YOU_URL: "",
+  // Hoje: grupo do WhatsApp da imersão (para links do WhatsApp os parâmetros não são adicionados).
+  THANK_YOU_URL: "https://chat.whatsapp.com/CdELEHjKSsEHh3VXpVYg9b",
 
   // Comportamento dos botões fora do hero (dobras 2, 3 e CTA fixo mobile):
   // "modal"  -> abre o pop-up de inscrição
