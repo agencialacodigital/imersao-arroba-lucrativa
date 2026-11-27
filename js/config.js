@@ -42,8 +42,8 @@ window.LP_CONFIG = {
   PRIVACY_URL: "",
   TERMS_URL: "",
 
-  // Fotos dos 4 cards de estratégia. Mude para true depois de salvar
-  // assets/images/estrategia-01.webp ... estrategia-04.webp
+  // Fotos dos 3 cards de estratégia. Mude para true depois de salvar
+  // assets/images/suplementacao.webp, confinamento.webp e tip.webp
   CARD_IMAGES: false,
 
   // Número de alunos exibido na terceira dobra.

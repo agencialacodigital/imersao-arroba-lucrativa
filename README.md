@@ -23,7 +23,7 @@ assets/fonts/     ← Barlow Condensed 800 e Montserrat (auto-hospedadas)
 | `CTA_MODE` | `"modal"` (botões das dobras 2 e 3 e o CTA fixo do mobile abrem o pop-up) ou `"scroll"` (rolam até o formulário do hero). |
 | `META_PIXEL_ID`, `GTM_ID`, `GA4_ID` | IDs reais. O Pixel da Meta (974617600838066) já está com o código base no `<head>`; o ID em `config.js` serve para o evento Lead. Vazio = ferramenta não carrega. Se o GA4 já estiver dentro do GTM, deixe `GA4_ID` vazio. |
 | `PRIVACY_URL`, `TERMS_URL` | Endereços oficiais da Política de Privacidade e dos Termos de Uso. |
-| `CARD_IMAGES` | `true` depois de salvar as fotos dos cards (ver item 3). |
+| `CARD_IMAGES` | `true` depois de salvar as fotos dos 3 cards (ver item 3). |
 | `STUDENTS_LABEL` | Texto do indicador de alunos (`+5.000`). |
 
 ### Dados enviados ao endpoint (POST)
@@ -77,14 +77,14 @@ O script fornecido está no fim do `index.html`, antes de `</body>`. Ele carrega
 | `assets/images/hero-desktop.webp` / `hero-tablet.webp` | Fundo inteiro da 1ª dobra | 1672×941 / 1100×619 |
 | `assets/images/hero-mobile.webp` | Recorte da 1ª dobra no celular | 640×660 |
 | `assets/images/matheus-moretti.webp` | 3ª dobra (hoje é um recorte da arte do hero; ideal trocar por uma foto do Matheus na fazenda, mesmo nome) | ~850×920 |
-| `assets/images/estrategia-01.webp` … `04.webp` | Fotos dos 4 cards (suplementação em cocho, confinamento, ingredientes/dieta, TIP) | 800×560 |
+| `assets/images/suplementacao.webp`, `confinamento.webp`, `tip.webp` | Fotos dos 3 cards de estratégia | 800×560 |
 | `assets/images/og-image.jpg` | Compartilhamento (WhatsApp, Facebook) | 1200×630 |
 
-Sem fotos, os cards exibem um visual gráfico com número e ícone. Depois de salvar as quatro fotos, mude `CARD_IMAGES: true`.
+Sem fotos, os cards exibem um visual gráfico com ícone. Depois de salvar as três fotos, mude `CARD_IMAGES: true`.
 
-Para converter para WebP: `cwebp -q 80 foto.jpg -o estrategia-01.webp` ou squoosh.app.
+Para converter para WebP: `cwebp -q 80 foto.jpg -o suplementacao.webp` ou squoosh.app.
 
-**Logo NaFazenda:** `assets/logos/nafazenda.svg` é uma versão **provisória** redesenhada a partir do site. Substitua pelo arquivo oficial (mesmo nome, ou ajuste o `src` no rodapé do `index.html`).
+**Logo NaFazenda:** `assets/logos/nafazenda.webp` é o arquivo oficial (versão para fundo escuro).
 
 ## 4. Publicação
 
